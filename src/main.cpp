@@ -1,8 +1,10 @@
 #include <Arduino.h>
 #include "config.h"
 #include "sensor.h"
+#include "web_server.h"
 
 DHTSensor sensor;
+WebServer webServer;
 SensorData currentData;
 unsigned long lastSensorReadTime = 0;
 
@@ -19,6 +21,9 @@ void setup() {
   sensor.begin();
 
   Serial.println("\n=== SURVEILLANCE THERMIQUE ===\n");
+  
+  // Démarre le serveur HTTP
+  webServer.begin(WIFI_SSID, WIFI_PASSWORD);
 }
 
 void loop() {
@@ -30,6 +35,7 @@ void loop() {
     currentData = sensor.readData();
 
     if (currentData.is_valid) {
+      // Alerte température
       if (currentData.temperature > TEMP_MAX) {
         digitalWrite(LED_TEMP_PIN, HIGH);
         Serial.println("ALERTE TEMP!");
@@ -37,6 +43,7 @@ void loop() {
         digitalWrite(LED_TEMP_PIN, LOW);
       }
 
+      // Alerte humidité
       if (currentData.humidity > HUMIDITY_MAX) {
         digitalWrite(LED_HUMIDITY_PIN, HIGH);
         Serial.println("ALERTE HUMIDITÉ!");
@@ -44,15 +51,22 @@ void loop() {
         digitalWrite(LED_HUMIDITY_PIN, LOW);
       }
 
+      // Affiche
       Serial.print("Temp: ");
       Serial.print(currentData.temperature);
       Serial.print("°C | Humidité: ");
       Serial.print(currentData.humidity);
       Serial.println("%");
+      
+      // Met à jour le serveur web
+      webServer.updateSensorData(currentData);
     } else {
       Serial.println("Erreur capteur");
     }
   }
+
+  // Gère les requêtes HTTP
+  webServer.handle();
 
   delay(100);
 }
