@@ -14,6 +14,6 @@
 
 
 // WiFi
-#define WIFI_SSID "Remplace_par_ton_SSID"
-#define WIFI_PASSWORD "Remplace_par_ton_password"
+#define WIFI_SSID "XXXX"
+#define WIFI_PASSWORD "XXXX"
 #endif

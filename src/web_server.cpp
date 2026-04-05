@@ -1,11 +1,11 @@
 #include "web_server.h"
 #include "config.h"
 #include <WiFi.h>
-#include <WebServer.h>
+
 
 WiFiServer wifiServer(80);
 
-void WebServer::begin(const char* ssid, const char* password) {
+void ThermoServer::begin(const char* ssid, const char* password) {
   Serial.println("\n[WiFi] Connexion...");
   WiFi.begin(ssid, password);
   
@@ -28,7 +28,7 @@ void WebServer::begin(const char* ssid, const char* password) {
   }
 }
 
-void WebServer::handle() {
+void ThermoServer::handle() {
   WiFiClient client = wifiServer.available();
   
   if (client) {
@@ -55,6 +55,7 @@ void WebServer::handle() {
     client.println("<html lang='fr'>");
     client.println("<head>");
     client.println("<meta charset='UTF-8'>");
+    client.println("<meta http-equiv='refresh' content='2'>");
     client.println("<meta name='viewport' content='width=device-width, initial-scale=1.0'>");
     client.println("<title>Surveillance Thermique</title>");
     client.println("<style>");
@@ -108,6 +109,6 @@ void WebServer::handle() {
   }
 }
 
-void WebServer::updateSensorData(SensorData data) {
+void ThermoServer::updateSensorData(SensorData data) {
   lastData = data;
 }

@@ -4,7 +4,7 @@
 #include "web_server.h"
 
 DHTSensor sensor;
-WebServer webServer;
+ThermoServer webServer;
 SensorData currentData;
 unsigned long lastSensorReadTime = 0;
 
